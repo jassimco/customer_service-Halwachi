@@ -1,0 +1,496 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>منصة التميز والريادة الوطنية (AI)</title><!-- تضمين الخطوط والأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script><!-- 🔑 ضع مفتاحك الجديد هنا بدلاً من هذا السطر --> <!-- <script src="YOUR_NEW_API_KEY_HERE"></script> -->
+  <style type="text/css">:root {
+            --primary: #0066b1; 
+            --primary-dark: #003366;
+            --primary-light: #f0f7ff;
+            --secondary: #1e293b; 
+            --accent: #10b981; 
+            --accent-dark: #059669;
+            --gold: #fbbf24;
+            --gold-bright: #FFD700;
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #0f172a;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+            --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.04), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* منع النمط الداكن التلقائي للحفاظ على فخامة التصميم الفاتح الرسمي */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #f8fafc;
+                --card-bg: #ffffff;
+                --text-main: #0f172a;
+                --text-light: #64748b;
+                --border: #e2e8f0;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            direction: rtl; 
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ===== الهيدر الملكي المتحرك (The Premium Royal Banner) ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: clamp(60px, 12vh, 100px) 20px clamp(80px, 15vh, 130px);
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 51, 102, 0.3);
+        }
+
+        .hero-bg-shapes {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .shape {
+            position: absolute; background: rgba(255, 255, 255, 0.05); filter: blur(60px); border-radius: 50%;
+            animation: pulseCircle 15s infinite alternate ease-in-out;
+        }
+        .shape-1 { width: 350px; height: 350px; top: -100px; right: -50px; background: rgba(251, 191, 36, 0.12); }
+        .shape-2 { width: 300px; height: 300px; bottom: -50px; left: -50px; background: rgba(16, 185, 129, 0.15); }
+        @keyframes pulseCircle { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.2) translate(30px, 40px); } }
+
+        .hero-content { position: relative; z-index: 5; }
+        
+        .hero-icon-container {
+            width: 110px; height: 110px; background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px); border-radius: 35px; display: flex;
+            align-items: center; justify-content: center; margin: 0 auto 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: bounceIcon 4s ease-in-out infinite;
+        }
+        @keyframes bounceIcon { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(5deg); } }
+        .hero-icon-container i { font-size: 3.5rem; color: var(--gold-bright); filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6)); }
+
+        .hero h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); font-weight: 900; margin-bottom: 25px; letter-spacing: -1px; text-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        
+        .hero .directive-text { 
+            font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+            color: var(--gold-bright); 
+            max-width: 950px; 
+            margin: 0 auto; 
+            font-weight: 700; 
+            line-height: 1.8; 
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .hero .prime-title { 
+            font-weight: 900; 
+            display: block; 
+            margin-top: 10px; 
+            color: var(--gold-bright); 
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+        }
+
+        .app-wrapper { max-width: 1200px; margin: -60px auto 60px; padding: 0 20px; position: relative; z-index: 10; }
+
+        /* ===== تبويبات التنقل الفاخرة (Nav Tabs) ===== */
+        .nav-tabs { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px; 
+            margin-bottom: 30px; 
+            background: var(--card-bg); 
+            padding: 10px; 
+            border-radius: 22px; 
+            box-shadow: var(--shadow-premium); 
+            border: 1px solid var(--border);
+        }
+        .tab-btn {
+            padding: 22px 10px; border: none; background: transparent; 
+            color: var(--text-light); font-family: inherit; font-weight: 800; cursor: pointer; 
+            border-radius: 16px; transition: var(--transition); font-size: 1.05rem;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            position: relative; overflow: hidden;
+        }
+        .tab-btn i { font-size: 1.6rem; }
+        .tab-btn.active { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+            color: white; transform: translateY(-4px); 
+            box-shadow: 0 10px 20px rgba(0, 102, 177, 0.25); 
+        }
+
+        /* البحث */
+        .search-card {
+            background: var(--card-bg); padding: 30px; border-radius: var(--radius-xl);
+            margin-bottom: 30px; border: 1px solid var(--border); box-shadow: var(--shadow-premium);
+        }
+        .search-wrapper { position: relative; }
+        .search-input {
+            width: 100%; padding: 22px 65px 22px 25px; border-radius: 20px; border: 2px solid var(--border);
+            font-family: inherit; font-size: 1.15rem; background: var(--bg); transition: var(--transition); outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 6px var(--primary-light); }
+        .search-icon { position: absolute; right: 25px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.5rem; }
+
+        /* ===== المحلل الاستراتيجي (AI Analyst) - Ultra Premium ===== */
+        .ai-analyst-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fff4 100%);
+            padding: clamp(25px, 5vw, 40px); border-radius: var(--radius-xl); border: 2px solid #e6fffa;
+            margin-bottom: 35px; box-shadow: var(--shadow-premium); position: relative;
+        }
+        .ai-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #e6fffa; color: var(--accent-dark);
+            padding: 10px 20px; border-radius: 50px; font-weight: 900; font-size: 0.9rem; margin-bottom: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        .btn-ai-analyze {
+            width: 100%; padding: 22px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); 
+            font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; 
+            gap: 15px; font-family: inherit; transition: var(--transition); 
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            color: white; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25); margin-top: 15px; font-size: 1.15rem;
+            position: relative; overflow: hidden;
+        }
+        .btn-ai-analyze::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg); transition: 0.6s;
+        }
+        .btn-ai-analyze:hover { transform: scale(1.02); filter: brightness(1.1); box-shadow: 0 15px 35px rgba(16, 185, 129, 0.35); }
+        .btn-ai-analyze:hover::after { left: 100%; }
+        .btn-ai-analyze:disabled { background: #cbd5e1; box-shadow: none; cursor: not-allowed; opacity: 0.7; }
+
+        /* تنسيق مخرجات AI المنمقة */
+        #ai-output-area {
+            display: none; margin-top: 30px; padding: 35px; background: #fff;
+            border-radius: 20px; border-right: 8px solid var(--gold); animation: fadeInUp 0.7s ease-out;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); line-height: 1.9;
+        }
+        .ai-response-title { font-weight: 800; color: var(--primary-dark); display: block; margin-bottom: 12px; font-size: 1.25rem; border-right: 5px solid var(--accent); padding-right: 15px; margin-top: 20px; }
+        .ai-response-paragraph { margin-bottom: 15px; display: block; text-align: justify; color: #334155; }
+
+        /* شبكة المنشآت */
+        .companies-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 20px;
+        }
+        .company-card {
+            background: #fff; padding: 30px; border-radius: 24px; border: 1px solid var(--border);
+            transition: var(--transition); position: relative; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            cursor: pointer;
+        }
+        .company-card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: var(--shadow-premium); }
+        .company-card.selected { border-color: var(--accent); box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.1); background: #f0fff4; }
+        
+        .rank-badge {
+            position: absolute; top: 15px; left: 15px; background: var(--primary-light);
+            color: var(--primary); width: 40px; height: 40px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem;
+        }
+        .company-name { font-weight: 800; font-size: 1.2rem; color: var(--secondary); margin-bottom: 20px; min-height: 60px; display: flex; align-items: center; }
+        .stat-box {
+            background: var(--bg); padding: 18px 30px; border-radius: 18px; width: 100%;
+        }
+        .stat-value { font-size: 2.2rem; font-weight: 900; color: var(--accent-dark); display: block; line-height: 1; margin-bottom: 5px; }
+        .stat-desc { font-size: 0.85rem; font-weight: 700; color: var(--text-light); }
+
+        /* الاقتراحات */
+        .suggestions-box {
+            position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 2px solid var(--border);
+            border-radius: 18px; margin-top: 8px; z-index: 1000; display: none; max-height: 300px; overflow-y: auto;
+            box-shadow: var(--shadow-premium);
+        }
+        .suggestion-item { padding: 18px 25px; cursor: pointer; border-bottom: 1px solid var(--border-light); font-weight: 700; transition: 0.2s; }
+        .suggestion-item:hover { background: var(--primary-light); color: var(--primary); }
+
+        /* المؤشرات والتنبيهات */
+        .loader { display: none; text-align: center; padding: 35px; }
+        .spinner { width: 50px; height: 50px; border: 5px solid var(--primary-light); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(150px);
+            background: var(--secondary); color: white; padding: 18px 35px; border-radius: 50px;
+            font-weight: 700; z-index: 9999; transition: 0.5s; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-size: 0.95rem;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 600px) {
+            .app-wrapper { margin-top: -50px; padding: 0 15px; }
+            .nav-tabs { grid-template-columns: 1fr; }
+            .company-card { padding: 25px; }
+        }
+	</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="appyet-optimized" dir="ltr">
+  <header class="hero">
+   <div class="hero-bg-shapes">
+    <div class="shape shape-1">
+     &nbsp;
+    </div>
+    <div class="shape shape-2">
+     &nbsp;
+    </div>
+   </div>
+   <div class="hero-content">
+    <div class="hero-icon-container">
+     <i class="fas fa-crown"></i>
+    </div>
+    <h1>منصة التميز والريادة الوطنية (AI)</h1>
+    <div class="directive-text">
+     تجسيداً لتوجيهات صاحب السمو الملكي الأمير سلمان بن حمد آل خليفة، <span class="prime-title">ولي العهد رئيس مجلس الوزراء حفظه الله.</span>
+    </div>
+   </div>
+  </header>
+  <div class="app-wrapper">
+   <nav class="nav-tabs">
+    <button class="tab-btn active" id="tab-hiring" onclick="switchMainTab('hiring')"><i class="fas fa-briefcase"></i><span>أعلى 100 منشأة توظيفاً</span></button><button class="tab-btn" id="tab-vacancy" onclick="switchMainTab('vacancy')"><i class="fas fa-list-check"></i><span>أعلى 100 مزود شواغر</span></button>
+   </nav>
+   <div class="search-card">
+    <div class="search-wrapper">
+     <input class="search-input" id="main-search" oninput="handleSearch(this.value)" placeholder="ابحث عن منشأة بالاسم للتحليل الاستراتيجي..." type="text"> <i class="search-icon fas fa-magnifying-glass"></i>
+     <div class="suggestions-box" id="suggestions">
+      &nbsp;
+     </div>
+    </div>
+   </div><!-- AI Analyst Section -->
+   <div class="ai-analyst-card">
+    <div class="ai-badge">
+     <i class="fas fa-sparkles"></i> المحلل الاستراتيجي الذكي نشط
+    </div>
+    <h3 style="font-weight: 800; margin-bottom: 12px; color: var(--accent-dark);">تحليل الأثر والريادة الوطنية</h3>
+    <p style="color: var(--text-light); font-size: 0.95rem; font-weight: 600; margin-bottom: 15px;">اختر أي منشأة من القائمة أدناه، واضغط على الزر لاستخلاص تحليل ذكي لمساهمتها في دعم الكوادر الوطنية وفق رؤية البحرين.</p><button class="btn-ai-analyze" disabled id="ai-btn" onclick="analyzeSelectedCompany()"><i class="fas fa-wand-magic-sparkles"></i> اختر منشأة للتحليل الذكي</button>
+    <div class="loader" id="ai-loader">
+     <div class="spinner">
+      &nbsp;
+     </div>
+     <p id="loader-text" style="font-weight: 900; color: var(--accent-dark);">جاري توليد التقرير الاقتصادي الذكي...</p>
+    </div>
+    <div id="ai-output-area">
+     &nbsp;
+    </div>
+   </div>
+   <div class="companies-grid" id="main-grid">
+    &nbsp;
+   </div>
+  </div>
+  <div class="toast" id="toast">
+   &nbsp;
+  </div>
+  <script>
+    // 🔑 ضع مفتاحك من OpenAI هنا بدلاً من هذه القيمة
+    const apiKey = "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"; 
+    const modelId = "gpt-4o-mini";
+
+    // بيانات منشآت التوظيف
+    const hiringData = [
+        {"name": "ماكدونالدز", "count": 62}, {"name": "بحرين أباريل تريدينغ ذ.م.م", "count": 35}, {"name": "صله الخليج ذ م م", "count": 34}, {"name": "مشويات مدينة الشواء", "count": 33}, {"name": "مركز دي تو دي للتخفيضات", "count": 30}, {"name": "شركة انديجو للخدمات ذ.م.م", "count": 28}, {"name": "زين البحرين ش.م.ب", "count": 28}, {"name": "شركة مطار البحرين ش ش و", "count": 25}, {"name": "أسواق رامز ذ.م.م", "count": 25}, {"name": "مدارس الايمان ذ.م.م", "count": 23}, {"name": "شركة اوربيزر البحرين ذ.م.م", "count": 23}, {"name": "مجموعة الراشد ش.م.ب (مقفلة)", "count": 21}, {"name": "أزياء ار اند بي البحرين ذ.م.م", "count": 19}, {"name": "الجزيرة سوبرماركت ش.م.ب", "count": 19}, {"name": "حجي حسن للخرسانه المخلوطه ش.م.ب مقفلة", "count": 19}, {"name": "شركة ميرزا الحلي واولاده ش.م.ب مقفلة", "count": 18}, {"name": "مجموعة اللولو الدولية ذ.م.م", "count": 18}, {"name": "شركة خدمات مطار البحرين ش.م.ب مقفلة", "count": 18}, {"name": "المحور العربي للسندويشات", "count": 18}, {"name": "ان سي اس مينا ذ م م", "count": 17}, {"name": "شركة ناس للمقاولات الميكانيكية", "count": 17}, {"name": "شركة عبدالله احمد ناس للمقاولات", "count": 17}, {"name": "بييون ش.م.ب", "count": 17}, {"name": "لولو بحرين هايبرماركت ذ.م.م", "count": 17}, {"name": "فندق الخليج ش.م.ب", "count": 16}, {"name": "مستشفى الملك حمد الا رسالية الأ مريكية", "count": 16}, {"name": "مستشفى رويال البحرين", "count": 16}, {"name": "شركه رعايه الامومه ش م ب مقفلة", "count": 16}, {"name": "بنك البحرين والكويت", "count": 16}, {"name": "شركة ابراهيم خليل كانو", "count": 16}, {"name": "بروتكتس لخدمات الحراسة ذ.م.م", "count": 16}, {"name": "مجموعة طيران الخليج القابضة", "count": 15}, {"name": "شركة اسواق الساتر ذ.م.م", "count": 15}, {"name": "مؤسسة محمد صلاح الدين للاستشارات", "count": 15}, {"name": "سيكزبنز لحلول الموارد البشرية", "count": 15}, {"name": "فرع الموظفين بابكو للتكرير", "count": 15}, {"name": "نستو سوبرمركت ذ.م.م", "count": 14}, {"name": "بابكو إنرجيز ش.م.ب مقفلة", "count": 14}, {"name": "ستاربكس مراسي 2 ذ.م.م", "count": 14}, {"name": "افنتوس لادارة المناسبات", "count": 14}, {"name": "مجموعة كرامي", "count": 13}, {"name": "نستو للتجارة", "count": 13}, {"name": "شركة أنصار جاليري ذ.م.م", "count": 13}, {"name": "ناس سكافورم للمقاولات", "count": 13}, {"name": "بيت التمويل الكويتي", "count": 13}, {"name": "شركة بابكو للتزويد", "count": 13}, {"name": "شركة النسر الأمن والسلامة", "count": 13}, {"name": "شركة الكوهجي للمقاولات", "count": 12}, {"name": "شركة خدمات التموين", "count": 12}, {"name": "مدرسة الرجاء ذ.م.م", "count": 12}, {"name": "النجمة لتوريد العمالة", "count": 12}, {"name": "توتال سي أكس ذ.م.م", "count": 12}, {"name": "شركة البحرين للأسواق الحرة", "count": 12}, {"name": "شركة جابري للصناعات الخشبية", "count": 12}, {"name": "العربية للطيران كونكت", "count": 12}, {"name": "شركة قنوات البحرين للأتصالات", "count": 12}, {"name": "شركة الصقر الأبيض لخدمات الأمن", "count": 11}, {"name": "داتا دايركت بحرين سلوشنز", "count": 11}, {"name": "شركة جسميز ذ.م.م", "count": 11}, {"name": "مدرسة الوسام", "count": 11}, {"name": "مستشفى السلام التخصصي", "count": 11}, {"name": "مصنع سترة للحوم", "count": 11}, {"name": "فلووس البحرين ش.م.ب", "count": 10}, {"name": "شركة جست كلين لخدمات الانترنت", "count": 10}, {"name": "سفينة لدعم المرافق ذ.م.م", "count": 10}, {"name": "شركة فال تك لصف السيارات", "count": 10}, {"name": "شركة أبناء الفطيم ذ.م.م", "count": 10}, {"name": "الشركة الوطنيه للنقليات", "count": 10}, {"name": "شركه البحرين لسحب الالمنيوم", "count": 10}, {"name": "سوبر ماركت النايف ذ.م.م", "count": 9}, {"name": "باي فاوندر ذ.م.م", "count": 9}, {"name": "اري للابتكار ذ.م.م", "count": 9}, {"name": "شركة سين للتجارة الالكترونية", "count": 9}, {"name": "التميمي إكسبرس ذ.م.م", "count": 9}, {"name": "أسطول البحرين للتوصيل", "count": 9}, {"name": "سويس - بل سويتس أدميرال", "count": 9}, {"name": "مدرسة النور العالمية", "count": 9}, {"name": "شركة ميدال للكابلات المحدوده", "count": 9}, {"name": "شركة الحمد للانشاء والتطوير", "count": 9}, {"name": "شركة فرست موتورز ذ.م.م", "count": 9}, {"name": "شركة اسواق الاسرة البحرين", "count": 9}, {"name": "كارفور البحرين", "count": 9}, {"name": "أيه أس كيه ريل استيت ذ.م.م", "count": 9}, {"name": "فندق سوليمار ذ.م.م", "count": 9}, {"name": "الجمع الذهبي للعطور", "count": 9}, {"name": "شركة البحرين لتصليح السفن", "count": 9}, {"name": "شركة أحمد منصور العالي للمقاولات", "count": 9}, {"name": "هافيلوك ون انتريورز ذ .م.م", "count": 9}, {"name": "ماجد الفطيم هايبر ماركتس", "count": 9}, {"name": "مركز دار الحياة الطبي", "count": 9}, {"name": "مدرسة عبدالرحمن كانو ديار", "count": 9}, {"name": "حجاز مينا ذ.م.م", "count": 9}, {"name": "بهبهاني اخوان المحدوده", "count": 9}, {"name": "الشركة الأهلية للمقاولات", "count": 9}, {"name": "خدمات المؤيد التجارية", "count": 9}, {"name": "مركز بدر الصفاء الطبي", "count": 9}, {"name": "جي فور اس سيكيور سلوشنز", "count": 9}, {"name": "مستشفي البحرين التخصصي", "count": 9}, {"name": "ميغا مارت", "count": 9}
+    ];
+
+    // بيانات مزودي الشواغر
+    const vacancyData = [
+        {"name": "شركة طيران الخليج ش.م.ب مقفلة", "count": 395}, {"name": "شركة كلوب هاواي البحرين ذ.م.م", "count": 151}, {"name": "بييون ش.م.ب", "count": 150}, {"name": "برونتو لتوصيل الأطعمة", "count": 126}, {"name": "زين البحرين ش.م.ب", "count": 125}, {"name": "شركة فيوكوم العالمية ذ.م.م", "count": 123}, {"name": "ارو اكسبرس ذ.م.م", "count": 114}, {"name": "هوى الديرة لصيانة المكيفات", "count": 81}, {"name": "مطعم فريج بن عاقول", "count": 69}, {"name": "مركز الهلال الطبي - الحد", "count": 67}, {"name": "بحرين أباريل تريدينغ ذ.م.م", "count": 65}, {"name": "الحلي سوبرماركت ش.م.ب", "count": 63}, {"name": "صله الخليج ش.م.ب.مقفلة", "count": 57}, {"name": "سبرينكليز للتجارة العامة", "count": 54}, {"name": "شركة استثمارات الزياني", "count": 53}, {"name": "شركة حسن و حبيب محمود", "count": 50}, {"name": "شركة خدمات مطار البحرين", "count": 50}, {"name": "مطاعم الجسمي ذ.م.م", "count": 48}, {"name": "البحرين للتسهيلات التجارية ش.م.ب", "count": 47}, {"name": "شركة فندق الريتز كارلتون", "count": 45}, {"name": "بروكو للخدمات المالية", "count": 43}, {"name": "معهد البحرين للدراسات المصرفية", "count": 40}, {"name": "شركة جاسم للتجارة", "count": 40}, {"name": "مستشفى الارسالية الامريكية", "count": 39}, {"name": "أسواق رامز ذ.م.م", "count": 36}, {"name": "بنك البحرين والكويت", "count": 35}, {"name": "شركة البحرين للسينما", "count": 35}, {"name": "فندق الخليج ش.م.ب", "count": 34}, {"name": "شركة علي بن ابراهيم عبد العال", "count": 33}, {"name": "مجموعة اللولو الدولية", "count": 32}, {"name": "مدرسة الروابي", "count": 32}, {"name": "بنك السلام - البحرين", "count": 30}, {"name": "مدرسة الشيخة حصة للبنات", "count": 30}, {"name": "شركة مطار البحرين ش.م.ب", "count": 29}, {"name": "مدرسة الرجاء ذ.م.م", "count": 29}, {"name": "شركة يوسف بن احمد كانو", "count": 27}, {"name": "الجزيرة سوبرماركت", "count": 26}, {"name": "الجامعه الخليجية ذ م م", "count": 26}, {"name": "فندق ومنتجع جميرا خليج البحرين", "count": 26}, {"name": "جاهيكون", "count": 25}, {"name": "الاسواق الحرة - البحرين", "count": 24}, {"name": "بنك البحرين الوطني", "count": 24}, {"name": "بنك البركة الاسلامي", "count": 23}, {"name": "شركة ميرزا الحلي واولاده", "count": 23}, {"name": "مختبرات ومستشفى الحياة", "count": 22}, {"name": "أوال لمنتجات الألبان", "count": 22}, {"name": "بيت التمويل الكويتي", "count": 21}, {"name": "خدمات أمنية بروتيكتس", "count": 21}, {"name": "شركة البحرين القابضة", "count": 21}, {"name": "شركة نفط البحرين ش.م.ب", "count": 21}, {"name": "شركة مصنع البحرين للمواد الغذائية", "count": 21}, {"name": "مدرسة بيان البحرين النموذجية", "count": 20}, {"name": "اسطول البحرين للتوصيل", "count": 20}, {"name": "بي.ام.ام.اي", "count": 20}, {"name": "شركة خدمات التموين", "count": 20}, {"name": "شركة ايكيا البحرين ذ.م.م", "count": 19}, {"name": "مدرسة النور العالمية", "count": 19}, {"name": "ماجد الفطيم هايبر ماركتس", "count": 19}, {"name": "شركة عقارات السيف", "count": 19}, {"name": "سيكزبنز لحلول الموارد البشرية", "count": 18}, {"name": "مستشفى رويال البحرين", "count": 18}, {"name": "شركة يونيفرسال انتربرايزس", "count": 18}, {"name": "بنك البحرين الاسلامي", "count": 17}, {"name": "شركة البحرين الوطنية للتأمين", "count": 17}, {"name": "شركة التكافل الدولية ش.م.ب", "count": 17}, {"name": "مستشفى الهلال التخصصي", "count": 17}, {"name": "شركة dيلويت اند توش", "count": 17}, {"name": "شركة ألمنيوم البحرين (ألبا)", "count": 17}, {"name": "مدارس الايمان ذ.م.م", "count": 17}, {"name": "مصرف السلام البحرين", "count": 16}, {"name": "المراعي البحرين ذ.م.م", "count": 16}, {"name": "شركه رعايه الامومه", "count": 16}, {"name": "شركة محمد جلال وأولاده", "count": 16}, {"name": "مدرسة الوسام", "count": 15}, {"name": "كرو بي إج شركة تضامن مهنية", "count": 15}, {"name": "ميغامارت", "count": 15}, {"name": "صيدليه ناصر", "count": 15}, {"name": "شركة البحرين المالية ش.م.ب", "count": 15}, {"name": "وكالة سبورتنا لكرة القدم", "count": 15}, {"name": "رفايف كافيه ذ.م.م", "count": 15}, {"name": "شركة المدرسة الكندية", "count": 15}, {"name": "شركة البحرين للأسواق الحرة", "count": 15}, {"name": "ويندام جاردن ذ.م.م.", "count": 15}, {"name": "كافيه ليلو ذ.م.م.", "count": 14}, {"name": "المؤيد للتكييف ذ.م.م", "count": 14}, {"name": "كرييتف ستايل ذ.م.م", "count": 14}, {"name": "شركة حوار لخدمات المواسم", "count": 14}, {"name": "شركة سانتي للحفريات", "count": 14}, {"name": "ابراهيم خليل كانو ش.م.ب.", "count": 14}, {"name": "إن سي آر (البحرين)", "count": 13}, {"name": "أكاديمية الخليج للطيران", "count": 13}, {"name": "سفريات داداباي", "count": 13}, {"name": "شركة خدمات سفيتزر البحرين", "count": 13}, {"name": "إرنست ويونغ", "count": 13}, {"name": "شركة ممتلكات البحرين", "count": 13}, {"name": "مجموعة البركة المصرفية", "count": 13}, {"name": "شركة البحرين للتسهيلات", "count": 13}, {"name": "فندق ذا كيه", "count": 12}, {"name": "شركة الخليج للمخازن", "count": 12}, {"name": "مدرسة المهد العالمية", "count": 12}
+    ];
+
+    let currentMode = 'hiring';
+    let selectedCompany = null;
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        if(!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    function switchMainTab(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`tab-${mode}`).classList.add('active');
+        renderGrid(mode === 'hiring' ? hiringData : vacancyData);
+        selectedCompany = null;
+        updateAIButton();
+        document.getElementById('ai-output-area').style.display = "none";
+    }
+
+    function renderGrid(data) {
+        const grid = document.getElementById('main-grid');
+        grid.innerHTML = "";
+        data.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = "company-card";
+            card.onclick = () => selectCompany(item, card);
+            const statLabel = currentMode === 'hiring' ? 'بحرينياً تم توظيفهم' : 'شاغر تم تزويده';
+            card.innerHTML = `
+                <div class="rank-badge">${index + 1}</div>
+                <div class="company-name">${item.name}</div>
+                <div class="stat-box">
+                    <span class="stat-value">${item.count}</span>
+                    <span class="stat-desc">${statLabel}</span>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function handleSearch(val) {
+        const query = val.trim().toLowerCase();
+        const data = currentMode === 'hiring' ? hiringData : vacancyData;
+        const box = document.getElementById('suggestions');
+        if (!query) { box.style.display = "none"; renderGrid(data); return; }
+        const filtered = data.filter(c => c.name.toLowerCase().includes(query));
+        renderGrid(filtered);
+        if (filtered.length > 0) {
+            box.innerHTML = "";
+            filtered.slice(0, 5).forEach(c => {
+                const div = document.createElement('div');
+                div.className = "suggestion-item";
+                div.textContent = c.name;
+                div.onclick = () => {
+                    document.getElementById('main-search').value = c.name;
+                    selectCompany(c);
+                    box.style.display = "none";
+                };
+                box.appendChild(div);
+            });
+            box.style.display = "block";
+        } else { box.style.display = "none"; }
+    }
+
+    function selectCompany(company, cardElement = null) {
+        selectedCompany = company;
+        updateAIButton();
+        document.querySelectorAll('.company-card').forEach(c => c.classList.remove('selected'));
+        if (cardElement) {
+            cardElement.classList.add('selected');
+        }
+        showToast(`تم اختيار: ${company.name}`);
+    }
+
+    function updateAIButton() {
+        const btn = document.getElementById('ai-btn');
+        if (selectedCompany) {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-wand-magic-sparkles"></i> تحليل مساهمة (${selectedCompany.name})`;
+        } else {
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-wand-magic-sparkles"></i> اختر منشأة للتحليل الاستراتيجي`;
+        }
+    }
+
+    /**
+     * وظيفة تنسيق ملكية: تنقية النص من الرموز المزعجة
+     */
+    function formatAIResponse(text) {
+        if (!text) return "";
+        let cleaned = text.replace(/[\*#_~`>]/g, '');
+        return cleaned.split('\n').filter(l => l.trim() !== '').map(l => {
+            if (l.includes('تقرير') || l.includes('محور') || (l.length < 75 && l.trim().endsWith(':'))) {
+                return `<span class="ai-response-title">${l.replace(':', '')}</span>`;
+            }
+            return `<span class="ai-response-paragraph">${l}</span>`;
+        }).join('');
+    }
+
+    /**
+     * نظام الاستقرار الذكي مع Exponential Backoff (OpenAI)
+     */
+    async function fetchWithRetry(url, payload, maxRetries = 5) {
+        const loaderText = document.getElementById('loader-text');
+        for (let i = 0; i < maxRetries; i++) {
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (response.ok) return await response.json();
+                
+                if ((response.status === 429 || response.status === 403 || response.status >= 500) && i < maxRetries - 1) {
+                    const delay = Math.pow(2, i) * 1500;
+                    loaderText.innerText = `تحسين جودة الاتصال جاري (محاولة ${i + 1}/5)...`;
+                    await new Promise(r => setTimeout(r, delay));
+                    continue;
+                }
+            } catch (err) {}
+            if (i < maxRetries - 1) await new Promise(r => setTimeout(r, 2000));
+        }
+        throw new Error("Failed after retries");
+    }
+
+    async function analyzeSelectedCompany() {
+        if (!selectedCompany) return;
+        const loader = document.getElementById('ai-loader');
+        const output = document.getElementById('ai-output-area');
+        loader.style.display = "block";
+        output.style.display = "none";
+        document.getElementById('loader-text').innerText = "جاري توليد التقرير الاقتصادي الذكي...";
+
+        const context = `المنشأة: ${selectedCompany.name}, الإنجاز الحالي: ${currentMode === 'hiring' ? `توظيف ${selectedCompany.count} بحريني` : `تزويد بـ ${selectedCompany.count} شاغر وظيفي`}`;
+        
+        const systemPrompt = `أنت "المحلل الاقتصادي الاستراتيجي" الأبرز في البحرين. 
+        اكتب تحليلاً استراتيجياً ملكياً فخماً لمساهمة المنشأة في دعم رؤية البحرين الاقتصادية وتوطين الوظائف بناءً على توجيهات سمو ولي العهد رئيس مجلس الوزراء. 
+        التعليمات:
+        - استخدم لغة عربية رصينة وتقديرية رفيعة.
+        - استخدم مسمى "وزارة العمل" فقط.
+        - لا تستخدم أي رموز Markdown مثل النجوم أو المربعات.
+        - ركز على الأثر الاقتصادي والاجتماعي لهذه الأرقام.`;
+
+        const url = `https://api.openai.com/v1/chat/completions`;
+
+        try {
+            const data = await fetchWithRetry(url, {
+                model: modelId,
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    { role: "user", content: `حلل هذه البيانات الوطنية: ${context}` }
+                ],
+                temperature: 0.7,
+                max_tokens: 1000
+            });
+            
+            const text = data.choices?.[0]?.message?.content || "نعتذر، المحلل منشغل حالياً بصياغة تقارير أخرى.";
+            
+            output.innerHTML = `
+                <div style="font-weight:900; color:var(--accent-dark); margin-bottom:20px; display:flex; align-items:center; gap:12px; font-size:1.3rem;">
+                    <i class="fas fa-ribbon"></i> <span>ميثاق الاستحقاق والريادة الوطنية</span>
+                </div>
+                <div style="border-top: 1px solid var(--border); padding-top:15px;">
+                    ${formatAIResponse(text)}
+                </div>
+            `;
+            output.style.display = "block";
+            output.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {
+            showToast("نعتذر، هناك ضغط حالي على الخوادم. يرجى التأكد من حالة الفوترة.");
+        } finally { loader.style.display = "none"; }
+    }
+
+    window.onload = () => { renderGrid(hiringData); };
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d74ac4234f44b5a',t:'MTc3MjY2NzA3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
